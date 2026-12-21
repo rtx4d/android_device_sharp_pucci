@@ -26,6 +26,9 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 $(call inherit-product, device/sharp/sdm845-common/sdm845.mk)
 
 # Camera
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/camera/camxoverridesettings.txt:$(TARGET_COPY_OUT_VENDOR)/etc/camera/camxoverridesettings.txt
+
 PRODUCT_PACKAGES += \
     libcomparetf2_shim \
     libdemangle.vendor \
