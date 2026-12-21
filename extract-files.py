@@ -22,7 +22,16 @@ namespace_imports = [
     'vendor/sharp/sdm845-common',
 ]
 
+
+QDCM_MODES = '2|3|4|20|21|22'
+
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/qdcm_calib_data_sharp_1080p_cmd_mode_dsi_panel_dual.xml': blob_fixup()
+        .regex_replace(rf'(?s)[ \t]*<Mode ModeID="(?!(?:{QDCM_MODES})")\d+".*?</Mode>\r?\n', '')
+        .regex_replace(r'NumModes="\d+" DefaultMode="\d+"', 'NumModes="6" DefaultMode="3"')
+        .regex_replace('Disable="0"', 'Disable="false"')
+        .regex_replace(r'(<Mode ModeID="(?:2|4|20|21|22)" [^>]*?) DynamicRange="\w+" PictureQuality="\w+" ColorGamut="\w+"', r'\1')
+        .regex_replace(r'(<Mode ModeID="3" [^>]*)IsDefaultMode="0"', r'\1IsDefaultMode="1"'),
     ('vendor/lib64/camera/components/com.vidhance.node.processing.so', 'vendor/lib64/hw/camera.qcom.so'): blob_fixup()
         .add_needed('libcomparetf2_shim.so'),
     'vendor/lib64/libvidhance.so': blob_fixup()

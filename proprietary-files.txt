@@ -86,5 +86,8 @@ vendor/lib64/libvidhance.so
 # Camera firmware
 vendor/firmware/CAMERA_ICP.elf
 
+# Display calibration
+odm/etc/shpa/shpa.xml:vendor/etc/qdcm_calib_data_sharp_1080p_cmd_mode_dsi_panel_dual.xml
+
 # Thermal configs
 odm/etc/thermal-engine.conf
